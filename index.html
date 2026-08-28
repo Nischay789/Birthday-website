@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+:root{
+    --pink:#ff4f81;
+    --rose:#ff8fab;
+    --purple:#9b5de5;
+    --dark:#100713;
+    --glass:rgba(255,255,255,.09);
+    --border:rgba(255,255,255,.18);
+}
+
+html,body{
+    width:100%;
+    min-height:100%;
+    font-family:Poppins,sans-serif;
+    background:#100713;
+    color:white;
+    overflow-x:hidden;
+}
+
+body{
+    background:
+    radial-gradient(circle at 20% 20%,rgba(255,79,129,.18),transparent 30%),
+    radial-gradient(circle at 80% 70%,rgba(155,93,229,.18),transparent 30%),
+    #100713;
+}
+
+/* PARTICLES */
+
+#particles{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:1;
+    overflow:hidden;
+}
+
+.particle{
+    position:absolute;
+    opacity:.7;
+    animation:float linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(110vh) rotate(0);
+    }
+    to{
+        transform:translateY(-15vh) rotate(360deg);
+    }
+}
+
+/* PAGES */
+
+.page{
+    display:none;
+    min-height:100vh;
+    position:relative;
+    z-index:2;
+    padding:70px 8% 100px;
+    align-items:center;
+    justify-content:center;
+    animation:pageIn .7s ease;
+}
+
+.page.active{
+    display:flex;
+}
+
+@keyframes pageIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.container{
+    width:min(1050px,100%);
+    text-align:center;
+}
+
+/* TEXT */
+
+.eyebrow{
+    text-transform:uppercase;
+    letter-spacing:4px;
+    color:#ff9ab5;
+    font-size:12px;
+    margin-bottom:18px;
+}
+
+h1,h2{
+    font-family:"DM Serif Display",serif;
+    font-weight:400;
+}
+
+h1{
+    font-size:clamp(55px,10vw,110px);
+    line-height:.95;
+}
+
+h2{
+    font-size:clamp(42px,7vw,75px);
+    margin-bottom:20px;
+}
+
+.gradient{
+    background:linear-gradient(
+        90deg,
+        #ffffff,
+        #ff9ab5,
+        #d7a6ff
+    );
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.subtitle{
+    max-width:650px;
+    margin:20px auto;
+    color:#dbcfd8;
+    line-height:1.8;
+    font-size:16px;
+}
+
+/* BUTTONS */
+
+.btn{
+    border:1px solid rgba(255,255,255,.25);
+    background:linear-gradient(135deg,#ff4f81,#b54cff);
+    color:white;
+    padding:14px 27px;
+    border-radius:50px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+    box-shadow:0 12px 35px rgba(255,79,129,.2);
+    margin:7px;
+}
+
+.btn:hover{
+    transform:translateY(-3px) scale(1.02);
+    box-shadow:0 18px 45px rgba(255,79,129,.35);
+}
+
+.btn.secondary{
+    background:rgba(255,255,255,.07);
+}
+
+/* NAVIGATION */
+
+.nav{
+    position:fixed;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:20;
+    display:flex;
+    gap:7px;
+    padding:8px;
+    border:1px solid var(--border);
+    background:rgba(20,10,20,.75);
+    backdrop-filter:blur(20px);
+    border-radius:50px;
+    max-width:95%;
+    overflow-x:auto;
+}
+
+.nav button{
+    width:38px;
+    height:38px;
+    min-width:38px;
+    border-radius:50%;
+    border:0;
+    color:white;
+    background:rgba(255,255,255,.07);
+    cursor:pointer;
+}
+
+.nav button.active{
+    background:var(--pink);
+}
+
+/* MUSIC */
+
+#musicBtn{
+    position:fixed;
+    top:20px;
+    right:20px;
+    z-index:30;
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    border:1px solid var(--border);
+    background:rgba(20,10,20,.7);
+    color:white;
+    cursor:pointer;
+    font-size:18px;
+}
+
+/* HERO */
+
+.hero-heart{
+    font-size:80px;
+    animation:heartbeat 1.5s infinite;
+    margin-bottom:20px;
+}
+
+@keyframes heartbeat{
+    50%{
+        transform:scale(1.12);
+    }
+}
+
+/* GLASS */
+
+.glass{
+    background:var(--glass);
+    border:1px solid var(--border);
+    backdrop-filter:blur(20px);
+    border-radius:28px;
+    padding:30px;
+    box-shadow:0 25px 80px rgba(0,0,0,.25);
+}
+
+/* CARDS */
+
+.card-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin-top:35px;
+}
+
+.card{
+    padding:27px;
+    text-align:left;
+    border-radius:24px;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.12);
+    transition:.35s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    background:rgba(255,255,255,.11);
+}
+
+.card .icon{
+    font-size:35px;
+    margin-bottom:15px;
+}
+
+.card h3{
+    margin-bottom:8px;
+}
+
+.card p{
+    color:#cfc1ca;
+    font-size:14px;
+    line-height:1.7;
+}
+
+/* GALLERY */
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin-top:30px;
+}
+
+.photo{
+    height:250px;
+    border-radius:22px;
+    overflow:hidden;
+    border:1px solid var(--border);
+    background:linear-gradient(135deg,#331527,#17101b);
+    position:relative;
+}
+
+.photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.photo:hover img{
+    transform:scale(1.08);
+}
+
+.photo span{
+    position:absolute;
+    bottom:12px;
+    left:12px;
+    background:rgba(0,0,0,.55);
+    backdrop-filter:blur(10px);
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:12px;
+}
+
+/* TIMELINE */
+
+.timeline{
+    max-width:700px;
+    margin:40px auto;
+    text-align:left;
+}
+
+.timeline-item{
+    display:flex;
+    gap:25px;
+    margin-bottom:30px;
+}
+
+.dot{
+    min-width:18px;
+    height:18px;
+    background:var(--pink);
+    border-radius:50%;
+    margin-top:6px;
+    box-shadow:0 0 25px var(--pink);
+}
+
+.timeline-item h3{
+    margin-bottom:5px;
+}
+
+.timeline-item p{
+    color:#cfc1ca;
+    line-height:1.7;
+}
+
+/* REASONS */
+
+.reasons{
+    max-width:800px;
+    margin:30px auto;
+}
+
+.reason{
+    margin:14px 0;
+    padding:18px 22px;
+    border-radius:18px;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.1);
+    text-align:left;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.reason:hover{
+    transform:translateX(8px);
+}
+
+/* LETTER */
+
+.letter{
+    max-width:760px;
+    margin:auto;
+    text-align:left;
+    line-height:2;
+    color:#e9dce5;
+    font-size:16px;
+}
+
+.signature{
+    font-family:"DM Serif Display",serif;
+    font-size:35px;
+    color:#ff91ad;
+    margin-top:25px;
+}
+
+/* COUNTDOWN */
+
+.countdown{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin:35px 0;
+    flex-wrap:wrap;
+}
+
+.timebox{
+    min-width:100px;
+    padding:20px;
+    border-radius:20px;
+    background:rgba(255,255,255,.08);
+    border:1px solid var(--border);
+}
+
+.timebox strong{
+    display:block;
+    font-size:35px;
+}
+
+.timebox span{
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    color:#cdbfc9;
+}
+
+/* GIFT */
+
+.gift{
+    width:220px;
+    height:170px;
+    margin:35px auto;
+    position:relative;
+    cursor:pointer;
+}
+
+.gift-box{
+    position:absolute;
+    bottom:0;
+    width:220px;
+    height:130px;
+    background:linear-gradient(135deg,#ff4f81,#a63ce7);
+    border-radius:10px;
+}
+
+.gift-lid{
+    position:absolute;
+    top:10px;
+    left:-10px;
+    width:240px;
+    height:45px;
+    border-radius:10px;
+    background:#ff7198;
+    transition:.6s;
+    z-index:3;
+}
+
+.ribbon-v{
+    position:absolute;
+    left:92px;
+    width:35px;
+    height:130px;
+    background:#ffd0dc;
+    z-index:2;
+}
+
+.ribbon-h{
+    position:absolute;
+    top:45px;
+    width:220px;
+    height:30px;
+    background:#ffd0dc;
+    z-index:2;
+}
+
+.gift.open .gift-lid{
+    transform:translateY(-90px) rotate(-8deg);
+}
+
+.surprise{
+    opacity:0;
+    transform:translateY(30px);
+    transition:.7s;
+    pointer-events:none;
+}
+
+.gift.open + .surprise{
+    opacity:1;
+    transform:translateY(0);
+    pointer-events:auto;
+}
+
+/* SECRET */
+
+.secret{
+    min-height:230px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+}
+
+.secret-code{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    margin:25px;
+}
+
+.secret-code input{
+    width:55px;
+    height:55px;
+    text-align:center;
+    font-size:22px;
+    border-radius:15px;
+    border:1px solid var(--border);
+    background:rgba(255,255,255,.08);
+    color:white;
+    outline:none;
+}
+
+.hidden-message{
+    display:none;
+    margin-top:25px;
+}
+
+/* CONFETTI */
+
+.confetti{
+    position:fixed;
+    width:10px;
+    height:18px;
+    z-index:100;
+    top:-20px;
+    animation:confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+        opacity:0;
+    }
+}
+
+.final-heart{
+    font-size:100px;
+    animation:heartbeat 1.2s infinite;
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+    .page{
+        padding:55px 5% 100px;
+    }
+
+    .card-grid,
+    .gallery{
+        grid-template-columns:1fr;
+    }
+
+    .photo{
+        height:300px;
+    }
+
+    .nav button{
+        width:32px;
+        height:32px;
+        min-width:32px;
+        font-size:11px;
+    }
+
+    h1{
+        font-size:60px;
+    }
+
+    h2{
+        font-size:45px;
+    }
+
+    .timeline-item{
+        gap:15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<button id="musicBtn" onclick="toggleMusic()">🎵</button>
+
+<!--
+==================================================
+OPTIONAL MUSIC
+Put a file called music.mp3 in the same folder.
+==================================================
+-->
+
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+
+<!-- ============================================
+PAGE 1
+============================================= -->
+
+<section class="page active" id="p1">
+
+<div class="container">
+
+    <div class="hero-heart">💗</div>
+
+    <div class="eyebrow">
+        A little surprise for you
+    </div>
+
+    <h1 class="gradient">
+        Happy Birthday,<br>
+        HER_NAME ❤️
+    </h1>
+
+    <p class="subtitle">
+        Today isn't just another day.
+        It's the day someone incredibly special
+        came into this world.
+    </p>
+
+    <button class="btn" onclick="nextPage()">
+        Begin the surprise ✨
+    </button>
+
+</div>
+
+</section>
+
+
+<!-- ============================================
+PAGE 2
+============================================= -->
+
+<section class="page" id="p2">
+
+<div class="container">
+
+    <div class="eyebrow">
+        Chapter One
+    </div>
+
+    <h2 class="gradient">
+        Today is all about you.
+    </h2>
+
+    <p class="subtitle">
+        Forget everything else for a moment.
+        This little corner of the internet exists
+        just to celebrate you.
+    </p>
+
+    <div class="card-grid">
+
+        <div class="card">
+            <div class="icon">🌸</div>
+
+            <h3>Your Smile</h3>
+
+            <p>
+                One of those little things that can
+                instantly make an ordinary day feel better.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">✨</div>
+
+            <h3>Your Energy</h3>
+
+            <p>
+                You have your own way of making
+                moments memorable without even trying.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💖</div>
+
+            <h3>Your Heart</h3>
+
+            <p>
+                The kindness and warmth you carry
+                make you genuinely special.
+            </p>
+        </div>
+
+    </div>
+
+    <button class="btn" onclick="nextPage()">
+        Continue →
+    </button>
+
+</div>
+
+</section>
+
+
+<!-- ============================================
+PAGE 3 - MEMORIES
+============================================= -->
+
+<section class="page" id="p3">
+
+<div class="container">
+
+    <div class="eyebrow">
+        Chapter Two
+    </div>
+
+    <h2 class="gradient">
+        A few memories 📸
+    </h2>
+
+    <p class="subtitle">
+        Put your own photos into the website folder.
+    </p>
+
+    <div class="gallery">
+
+        <div class="photo">
+            <img src="photo1.jpg"
+                 alt="Memory 1"
+                 onerror="this.style.display='none'">
+            <span>Memory #01</span>
+        </div>
+
+        <div class="photo">
+            <img src="photo2.jpg"
+                 alt="Memory 2"
+                 onerror="this.style.display='none'">
+            <span>Memory #02</span>
+        </div>
+
+        <div class="photo">
+            <img src="photo3.jpg"
+                 alt="Memory 3"
+                 onerror="this.style.display='none'">
+            <span>Memory #03</span>
+        </div>
+
+        <div class="photo">
+            <img src="photo4.jpg"
+                 alt="Memory 4"
+                 onerror="this.style.display='none'">
+            <span>Memory #04</span>
+        </div>
+
+        <div class="photo">
+            <img src="photo5.jpg"
+                 alt="Memory 5"
+                 onerror="this.style.display='none'">
+            <span>Memory #05</span>
+        </div>
+
+        <div class="photo">
+            <img src="photo6.jpg"
+                 alt="Memory 6"
+                 onerror="this.style.display='none'">
+            <span>Memory #06</span>
+        </div>
+
+    </div>
+
+    <button class="btn" onclick="nextPage()">
+        More memories →
+    </button>
+
+</div>
+
+</section>
+
+
+<!-- ============================================
+PAGE 4 - TIMELINE
+============================================= -->
+
+<section class="page" id="p4">
+
+<div class="container">
+
+    <div class="eyebrow">
+        Chapter Three
+    </div>
+
+    <h2 class="gradient">
+        Our little timeline ⏳
+    </h2>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+
+            <div class="dot"></div>
+
+            <div>
+                <h3>🌱 The Beginning</h3>
+
+                <p>
+                    Every beautiful story starts somewhere.
+                    Ours started with moments that slowly
+                    became memories.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <div class="dot"></div>
+
+            <div>
+                <h3>😊 The Random Moments</h3>
+
+                <p>
+                    The conversations, laughs, silly things
+                    and random moments somehow became important.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <div class="dot"></div>
+
+            <div>
+                <h3>🌙 The Memories</h3>
+
+                <p>
+                    Some moments don't need to be huge to
+                    stay with us. Sometimes the smallest
+                    ones become the best ones.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <div class="dot"></div>
+
+            <div>
+                <h3>❤️ Today</h3>
+
+                <p>
+                    And now we get to celebrate another
+                    year of you.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <button class="btn" onclick="nextPage()">
+        Next chapter →
+    </button>
+
+</div>
+
+</section>
+
+
+<!-- ============================================
+PAGE 5 - REASONS
+============================================= -->
+
+<section class="page" id="p5">
+
+<div class="container">
+
+    <div class="eyebrow">
+        Chapter Four
+    </div>
+
+    <h2 class="gradient">
+        Things I appreciate about you
+    </h2>
+
+    <div class="reasons">
+
+        <div class="reason">
+            💗 The way you can make simple moments special.
+        </div>
+
+        <div class="reason">
+            🌷 The little things you do that you probably
+            don't even notice.
+        </div>
+
+        <div class="reason">
+            ✨ The personality that makes you completely yourself.
+        </div>
+
+        <div class="reason">
+            😂 The random moments that make me smile later.
+        </div>
+
+        <div class="reason">
+            🌙 The memories that somehow stay in my mind.
+        </div>
+
+        <div class="reason">
+            🫶 Simply being you — without needing to pretend
+            to be anyone else.
+        </div>
+
+    </div>
+
+    <button class="btn" onclick="nextPage()">
+        Keep going ❤️
+    </button>
+
+</div>
+
+</section>
+
+
+<!-- ============================================
+PAGE 6 - WISH
+============================================= -->
+
+<section class="page" id="p6">
+
+<div class="container">
+
+    <div class="eyebrow">
+        Chapter Five
+    </div>
+
+    <h2 class="gradient">
+        A birthday wish ✨
+    </h2>
+
+    <div class="glass">
+
+        <p class="letter">
+
+            I hope this new year of your life brings
+            you countless reasons to smile.
+
+            <br><br>
+
+            I hope you get opportunities that excite you,
+            people who genuinely care about you,
+            and memories that you'll want to remember
+            years from now.
+
+            <br><br>
+
+            Keep being yourself.
+            Keep laughing.
+            Keep dreaming.
+
+            <br><br>
+
+            And whenever life gets difficult, I hope you
+            remember that better days are always possible.
+
+            <br><br>
+
+            Most importantly, I hope today reminds you
+            just how special you are.
+
+        </p>
+
+    </div>
+
+    <button class="btn" onclick="nextPage()">
+        There's more… →
+    </button>
+
+</div>
+
+</section>
+
+
+<!-- ============================================
+PAGE 7 - COUNTDOWN
+============================================= -->
+
+<section class="page" id="p7">
+
+<div class="container">
+
+    <div class="eyebrow">
+        Chapter Six
+    </div>
+
+    <h2 class="gradient">
+        Your special day 🎂
+    </h2>
+
+    <p class="subtitle">
+        Here's a tiny birthday countdown.
+    </p>
+
+    <div class="countdown">
+
+        <div class="timebox">
+            <strong id="days">00</strong>
+            <span>Days</span>
+        </div>
+
+        <div class="timebox">
+            <strong id="hours">00</strong>
+            <span>Hours</span>
+        </div>
+
+        <div class="timebox">
+            <strong id="mins">00</strong>
+            <span>Minutes</span>
+        </div>
+
+        <div class="timebox">
+            <strong id="secs">00</strong>
+            <span>Seconds</span>
+        </div>
+
+    </div>
+
+    <p class="subtitle">
+        No matter what the clock says,
+        today is worth celebrating. 🎉
+    </p>
+
+    <button class="btn" onclick="nextPage()">
+        Open the gift 🎁
+    </button>
+
+</div>
+
+</section>
+
+
+<!-- ============================================
+PAGE 8 - GIFT
+============================================= -->
+
+<section class="page" id="p8">
+
+<div class="container">
+
+    <div class="eyebrow">
+        Chapter Seven
+    </div>
+
+    <h2 class="gradient">
+        There's something inside…
+    </h2>
+
+    <div class="gift" onclick="openGift()">
+
+        <div class="gift-lid"></div>
+
+        <div class="gift-box"></div>
+
+        <div class="ribbon-v"></div>
+
+        <div class="ribbon-h"></div>
+
+    </div>
+
+
+    <div class="surprise">
+
+        <h2 style="font-size:40px">
+            🎉 SURPRISE! 🎉
+        </h2>
+
+        <p class="subtitle">
+            You found the hidden birthday surprise.
+            <br>
+            And yes… there's still more.
+        </p>
+
+        <button class="btn" onclick="nextPage()">
+            One last secret →
+        </button>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- ============================================
+PAGE 9 - SECRET ROOM
+============================================= -->
+
+<section class="page" id="p9">
+
+<div class="container">
+
+    <div class="eyebrow">
+        Chapter Eight
+    </div>
+
+    <h2 class="gradient">
+        The secret room 🔐
+    </h2>
+
+    <div class="glass secret">
+
+        <p>
+            Enter the birthday code.
+        </p>
+
+        <div class="secret-code">
+
+            <input maxlength="1" id="c1">
+
+            <input maxlength="1" id="c2">
+
+            <input maxlength="1" id="c3">
+
+            <input maxlength="1" id="c4">
+
+        </div>
+
+        <button class="btn" onclick="unlock()">
+            Unlock 💌
+        </button>
+
+        <div class="hidden-message" id="hiddenMessage">
+
+            <h3 style="font-size:28px">
+                You unlocked it! 💗
+            </h3>
+
+            <p class="subtitle">
+
+                The real secret is simple:
+
+                some people become memories,
+                some become chapters,
+                and some become stories
+                you never forget.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <button class="btn secondary" onclick="nextPage()">
+        Continue →
+    </button>
+
+</div>
+
+</section>
+
+
+<!-- ============================================
+PAGE 10 - LETTER
+============================================= -->
+
+<section class="page" id="p10">
+
+<div class="container">
+
+    <div class="eyebrow">
+        Chapter Nine
+    </div>
+
+    <h2 class="gradient">
+        A letter for you 💌
+    </h2>
+
+    <div class="glass">
+
+        <div class="letter">
+
+            Hey HER_NAME,
+
+            <br><br>
+
+            Happy Birthday ❤️
+
+            <br><br>
+
+            I wanted to give you something a little
+            different this year — something you could
+            open and look back at whenever you wanted.
+
+            <br><br>
+
+            I hope you know that you deserve happiness,
+            peace, good people, beautiful opportunities
+            and countless reasons to smile.
+
+            <br><br>
+
+            Thank you for all the memories, laughs
+            and little moments. They mean more than
+            you might realize.
+
+            <br><br>
+
+            I hope this birthday is the beginning
+            of an amazing year for you.
+
+            <div class="signature">
+                — Nischay ❤️
+            </div>
+
+        </div>
+
+    </div>
+
+    <button class="btn" onclick="nextPage()">
+        Almost there… →
+    </button>
+
+</div>
+
+</section>
+
+
+<!-- ============================================
+PAGE 11
+============================================= -->
+
+<section class="page" id="p11">
+
+<div class="container">
+
+    <div class="eyebrow">
+        Chapter Ten
+    </div>
+
+    <h2 class="gradient">
+        One final wish 🌙
+    </h2>
+
+    <div class="glass">
+
+        <div style="font-size:70px;margin-bottom:20px">
+            🌙✨
+        </div>
+
+        <p class="letter" style="text-align:center">
+
+            May your nights be peaceful,
+
+            <br>
+
+            your mornings hopeful,
+
+            <br>
+
+            your days full of laughter,
+
+            <br>
+
+            and your future brighter than you imagined.
+
+            <br><br>
+
+            Wherever life takes you,
+            I hope you always have something
+            worth smiling about.
+
+        </p>
+
+    </div>
+
+    <button class="btn" onclick="nextPage()">
+        Final page ❤️
+    </button>
+
+</div>
+
+</section>
+
+
+<!-- ============================================
+PAGE 12 - FINAL
+============================================= -->
+
+<section class="page" id="p12">
+
+<div class="container">
+
+    <div class="final-heart">
+        ❤️
+    </div>
+
+    <div class="eyebrow">
+        The End
+    </div>
+
+    <h1 class="gradient">
+
+        Happy Birthday,<br>
+        HER_NAME!
+
+    </h1>
+
+    <p class="subtitle">
+
+        Here's to another year of adventures,
+        laughter, memories and beautiful moments.
+
+        <br><br>
+
+        Stay amazing. ✨
+
+    </p>
+
+    <button class="btn" onclick="celebrate()">
+        Celebrate! 🎉
+    </button>
+
+    <p style="margin-top:25px;color:#aa99a5;font-size:12px">
+        Made with ❤️ by Nischay
+    </p>
+
+</div>
+
+</section>
+
+
+<!-- ============================================
+NAVIGATION
+============================================= -->
+
+<div class="nav">
+
+    <button onclick="goTo(1)">1</button>
+    <button onclick="goTo(2)">2</button>
+    <button onclick="goTo(3)">3</button>
+    <button onclick="goTo(4)">4</button>
+    <button onclick="goTo(5)">5</button>
+    <button onclick="goTo(6)">6</button>
+    <button onclick="goTo(7)">7</button>
+    <button onclick="goTo(8)">8</button>
+    <button onclick="goTo(9)">9</button>
+    <button onclick="goTo(10)">10</button>
+    <button onclick="goTo(11)">11</button>
+    <button onclick="goTo(12)">12</button>
+
+</div>
+
+
+<script>
+
+/* =================================================
+   PERSONAL SETTINGS
+================================================= */
+
+const HER_NAME = "HER_NAME";
+
+const YOUR_NAME = "Nischay";
+
+/*
+   Birthday:
+   June 7, 2027
+*/
+const BIRTHDAY = "2027-06-07T00:00:00";
+
+/*
+   SECRET ROOM PASSWORD
+*/
+const SECRET_CODE = "0706";
+
+
+/* =================================================
+   REPLACE NAME
+================================================= */
+
+document.body.innerHTML =
+document.body.innerHTML
+.replaceAll("HER_NAME", HER_NAME);
+
+
+/* =================================================
+   PAGE NAVIGATION
+================================================= */
+
+let current = 1;
+
+const total = 12;
+
+function goTo(num){
+
+    if(num < 1 || num > total){
+        return;
+    }
+
+    document.querySelectorAll(".page")
+    .forEach(page=>{
+        page.classList.remove("active");
+    });
+
+    document.getElementById("p"+num)
+    .classList.add("active");
+
+    current = num;
+
+    document.querySelectorAll(".nav button")
+    .forEach((button,index)=>{
+        button.classList.toggle(
+            "active",
+            index + 1 === num
+        );
+    });
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+}
+
+
+function nextPage(){
+
+    if(current < total){
+        goTo(current + 1);
+    }
+
+}
+
+
+/* =================================================
+   FLOATING PARTICLES
+================================================= */
+
+const particleContainer =
+document.getElementById("particles");
+
+const symbols = [
+    "♥",
+    "✦",
+    "♡",
+    "✧",
+    "·"
+];
+
+for(let i=0;i<45;i++){
+
+    const particle =
+    document.createElement("div");
+
+    particle.className="particle";
+
+    particle.innerText =
+    symbols[
+        Math.floor(
+            Math.random()*symbols.length
+        )
+    ];
+
+    particle.style.left =
+    Math.random()*100+"%";
+
+    particle.style.fontSize =
+    (10+Math.random()*20)+"px";
+
+    particle.style.animationDuration =
+    (7+Math.random()*13)+"s";
+
+    particle.style.animationDelay =
+    (-Math.random()*15)+"s";
+
+    particleContainer.appendChild(
+        particle
+    );
+}
+
+
+/* =================================================
+   MUSIC
+================================================= */
+
+let playing = false;
+
+function toggleMusic(){
+
+    const music =
+    document.getElementById("music");
+
+    if(!playing){
+
+        music.play().catch(()=>{
+            alert(
+                "Put a file named music.mp3 next to index.html."
+            );
+        });
+
+        playing = true;
+
+        document.getElementById("musicBtn")
+        .innerText = "🔊";
+
+    }else{
+
+        music.pause();
+
+        playing = false;
+
+        document.getElementById("musicBtn")
+        .innerText = "🎵";
+
+    }
+}
+
+
+/* =================================================
+   COUNTDOWN
+================================================= */
+
+function updateCountdown(){
+
+    const target =
+    new Date(BIRTHDAY).getTime();
+
+    const now =
+    new Date().getTime();
+
+    let diff = target - now;
+
+    if(diff < 0){
+        diff = 0;
+    }
+
+    const days =
+    Math.floor(
+        diff/(1000*60*60*24)
+    );
+
+    const hours =
+    Math.floor(
+        (diff%(1000*60*60*24))
+        /(1000*60*60)
+    );
+
+    const mins =
+    Math.floor(
+        (diff%(1000*60*60))
+        /(1000*60)
+    );
+
+    const secs =
+    Math.floor(
+        (diff%(1000*60))
+        /1000
+    );
+
+    document.getElementById("days")
+    .innerText =
+    String(days).padStart(2,"0");
+
+    document.getElementById("hours")
+    .innerText =
+    String(hours).padStart(2,"0");
+
+    document.getElementById("mins")
+    .innerText =
+    String(mins).padStart(2,"0");
+
+    document.getElementById("secs")
+    .innerText =
+    String(secs).padStart(2,"0");
+}
+
+setInterval(
+    updateCountdown,
+    1000
+);
+
+updateCountdown();
+
+
+/* =================================================
+   GIFT
+================================================= */
+
+function openGift(){
+
+    document.querySelector(".gift")
+    .classList.add("open");
+
+}
+
+
+/* =================================================
+   SECRET ROOM
+================================================= */
+
+function unlock(){
+
+    const code =
+    document.getElementById("c1").value+
+    document.getElementById("c2").value+
+    document.getElementById("c3").value+
+    document.getElementById("c4").value;
+
+    if(code === SECRET_CODE){
+
+        document.getElementById(
+            "hiddenMessage"
+        ).style.display="block";
+
+        confetti();
+
+    }else{
+
+        alert(
+            "Hmm… wrong code 😜 Try again!"
+        );
+
+    }
+
+}
+
+
+/* =================================================
+   SECRET INPUT AUTO FOCUS
+================================================= */
+
+const inputs =
+document.querySelectorAll(
+    ".secret-code input"
+);
+
+inputs.forEach(
+    (input,index)=>{
+
+        input.addEventListener(
+            "input",
+            ()=>{
+
+                if(
+                    input.value &&
+                    index < inputs.length-1
+                ){
+
+                    inputs[index+1]
+                    .focus();
+
+                }
+
+            }
+        );
+
+    }
+);
+
+
+/* =================================================
+   CONFETTI
+================================================= */
+
+function confetti(){
+
+    const pieces = 120;
+
+    for(let i=0;i<pieces;i++){
+
+        const c =
+        document.createElement("div");
+
+        c.className="confetti";
+
+        c.innerText =
+        ["✦","♥","●","◆"]
+        [
+            Math.floor(
+                Math.random()*4
+            )
+        ];
+
+        c.style.left =
+        Math.random()*100+"vw";
+
+        c.style.fontSize =
+        (10+Math.random()*18)+"px";
+
+        c.style.animationDelay =
+        Math.random()*1.5+"s";
+
+        document.body.appendChild(c);
+
+        setTimeout(()=>{
+            c.remove();
+        },4000);
+
+    }
+
+}
+
+
+/* =================================================
+   FINAL CELEBRATION
+================================================= */
+
+function celebrate(){
+
+    confetti();
+
+    setTimeout(()=>{
+
+        alert(
+            "🎉 Happy Birthday "+
+            HER_NAME+
+            "! ❤️\n\n"+
+            "I hope you have the most amazing day!"
+        );
+
+    },700);
+
+}
+
+
+/* =================================================
+   KEYBOARD NAVIGATION
+================================================= */
+
+document.addEventListener(
+    "keydown",
+    event=>{
+
+        if(event.key === "ArrowRight"){
+            nextPage();
+        }
+
+        if(event.key === "ArrowLeft"){
+
+            if(current > 1){
+                goTo(current-1);
+            }
+
+        }
+
+    }
+);
+
+
+/* =================================================
+   START
+================================================= */
+
+goTo(1);
+
+</script>
+
+</body>
+</html>
